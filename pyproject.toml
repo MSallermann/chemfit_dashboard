@@ -26,12 +26,13 @@ classifiers = [
 dependencies = ["pydictnest>=0.3.0"]
 
 [project.optional-dependencies]
-gui = ["PySide6>=6.7", "rapidfuzz>=3.10"]
-test = ["chemfit>=4.0.0", "pytest>=8", "PySide6>=6.7", "rapidfuzz>=3.10"]
+# PySide6 6.12.0 has a QApplication teardown regression (PYSIDE-3479).
+gui = ["PySide6>=6.7,!=6.12.0", "rapidfuzz>=3.10"]
+test = ["chemfit>=4.0.0", "pytest>=8", "PySide6>=6.7,!=6.12.0", "rapidfuzz>=3.10"]
 dev = [
     "build>=1.2",
     "chemfit>=4.0.0",
-    "PySide6>=6.7",
+    "PySide6>=6.7,!=6.12.0",
     "pyright==1.1.403",
     "pytest>=8",
     "rapidfuzz>=3.10",
